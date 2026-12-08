@@ -194,7 +194,7 @@ footer span{margin-right:auto}
 <button class="fab" id="fab" aria-label="Ghi chú nhanh"><i class="ti ti-plus"></i></button>
 <div id="layer"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -239,7 +239,8 @@ async function pull(){if(!sb||!me)return;const rows=[];
 async function init(){
   loadLocal();
   if(!CFG.url||!CFG.anonKey||!window.supabase){local=true;$('#nudge').hidden=false;render();return}
-  sb=window.supabase.createClient(CFG.url,CFG.anonKey);
+  let base=String(CFG.url).trim();try{base=new URL(base).origin}catch(e){}
+  sb=window.supabase.createClient(base,String(CFG.anonKey).trim());
   render();
   const{data}=await sb.auth.getSession();
   if(data.session)start(data.session.user);else authDlg();
