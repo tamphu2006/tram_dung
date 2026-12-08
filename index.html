@@ -308,7 +308,7 @@ const todayQuote=()=>{const q=quotes();return q[((quoteIdx()+qShift)%q.length+q.
 async function shrink(file,max){const url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();
   const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',.82)}
-async function upPhoto(file){if(me){const data=await shrink(file,1600);const blob=await (await fetch(data)).blob();return{path:await upBlob(blob,'photo.jpg')}}if(sb)throw new Error('Hãy đăng nhập trước');return{data:await shrink(file,900)}}
+async function upPhoto(file){if(me){let blob=file,name=file.name||'photo.jpg';try{const data=await shrink(file,1600);blob=await (await fetch(data)).blob();name='photo.jpg'}catch(e){if(/heic|heif/i.test(file.type+name))throw new Error('Ảnh HEIC chưa đọc được trên trình duyệt này. Hãy chọn ảnh JPG/PNG hoặc mở trang bằng Safari.')}return{path:await upBlob(blob,name)}}if(sb)throw new Error('Hãy đăng nhập trước');return{data:await shrink(file,900)}}
 function pick(accept,fn,multi){const i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=!!multi;i.onchange=()=>fn([...i.files]);i.click()}
 
 /* ---------- routing ---------- */
