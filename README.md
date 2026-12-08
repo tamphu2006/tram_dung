@@ -61,3 +61,4 @@ Mở link trong Safari hoặc Chrome, bấm **Chia sẻ → Thêm vào Màn hìn
 - Tên thư mục mặc định, câu quote, tâm trạng: tìm `FOLD0`, `QUOTES`, `MOODS` trong `index.html`.
 - Màu: các biến `--sage`, `--butter`, `--pink`, `--lav`, `--sky`, `--mint` ở đầu `index.html`.
 # tram_dung
+# tram_dung
